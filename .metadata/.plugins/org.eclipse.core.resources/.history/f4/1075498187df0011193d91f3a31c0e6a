@@ -1,0 +1,56 @@
+package com.example.demo.controllers;
+
+import com.example.demo.models.Limpieza;
+import com.example.demo.models.Reserva;
+import com.example.demo.repositories.HabitacionRepository;
+import com.example.demo.repositories.LimpiezaRepository;
+import com.example.demo.repositories.ReservaRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/limpieza")
+@CrossOrigin(origins = "*")
+public class LimpiezaController {
+
+    @Autowired private LimpiezaRepository limpiezaRepository;
+    @Autowired private HabitacionRepository habitacionRepository;
+    @Autowired private ReservaRepository reservaRepository;
+
+    @PostMapping("/generar-alertas")
+    public ResponseEntity<?> generarAlertas() {
+        LocalDateTime ahora = LocalDateTime.now();
+        List<Reserva> reservasVencidas = reservaRepository.findAll().stream()
+            .filter(r -> r.getFecha_salida().isBefore(ahora) && r.getEstado().equals("Confirmada")).toList();
+        int alertas = 0;
+        for (Reserva r : reservasVencidas) {
+            r.setEstado("Check-out");
+            reservaRepository.save(r);
+            habitacionRepository.actualizarEstado(r.getHabitacion().getHabitacion_id(), "Limpieza");
+            Limpieza l = new Limpieza();
+            l.setHabitacion_id(r.getHabitacion().getHabitacion_id());
+            l.setEstado("Pendiente");
+            l.setFecha_alerta(ahora);
+            limpiezaRepository.save(l);
+            alertas++;
+        }
+        return ResponseEntity.ok(Map.of("mensaje", "Alertas generadas", "cantidad", alertas));
+    }
+
+    @PutMapping("/completar/{habitacion_id}")
+    public ResponseEntity<?> completarLimpieza(@PathVariable Integer habitacion_id) {
+        List<Limpieza> alertas = limpiezaRepository.findAll();
+        for (Limpieza l : alertas) {
+            if (l.getHabitacion_id().equals(habitacion_id) && l.getEstado().equals("Pendiente")) {
+                l.setEstado("Completado");
+                limpiezaRepository.save(l);
+            }
+        }
+        habitacionRepository.actualizarEstado(habitacion_id, "Disponible");
+        return ResponseEntity.ok(Map.of("mensaje", "Limpieza completada"));
+    }
+}

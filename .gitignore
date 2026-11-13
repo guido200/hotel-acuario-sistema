@@ -1,0 +1,19 @@
+# Backend
+hotel-acuario-backend/target/
+hotel-acuario-backend/.mvn/
+hotel-acuario-backend/mvnw
+hotel-acuario-backend/mvnw.cmd
+
+# Frontend
+hotel-acuario-frontend/node_modules/
+hotel-acuario-frontend/.angular/
+hotel-acuario-frontend/dist/
+
+# Microservicio IA
+microservicio-ia/venv/
+microservicio-ia/__pycache__/
+microservicio-ia/*.pkl
+
+# Archivos del sistema
+.DS_Store
+*.log

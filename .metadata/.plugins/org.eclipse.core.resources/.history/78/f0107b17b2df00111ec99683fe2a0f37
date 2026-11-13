@@ -1,0 +1,37 @@
+package com.example.demo.controllers;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/prediccion")
+@CrossOrigin(origins = "*")
+public class PrediccionController {
+
+    // URL del microservicio de Python (el que acabas de probar en Postman)
+    private final String URL_PYTHON = "http://localhost:8001/predecir";
+
+    @GetMapping
+    public ResponseEntity<?> predecirDemanda() {
+        try {
+            RestTemplate restTemplate = new RestTemplate();
+            
+            // Datos de ejemplo para la predicción (puedes hacerlos dinámicos después)
+            Map<String, Object> datos = Map.of(
+                "mes", 7, // Julio
+                "temporada_cod", 2, // Invierno (según nuestro mapeo)
+                "precio_noche", 350.0,
+                "noches", 3
+            );
+
+            // Llamamos al microservicio de Python
+            ResponseEntity<Map> response = restTemplate.postForEntity(URL_PYTHON, datos, Map.class);
+            
+            return ResponseEntity.ok(response.getBody());
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body(Map.of("error", "Error al conectar con IA: " + e.getMessage()));
+        }
+    }
+}
