@@ -1,0 +1,117 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold" style="color: #1a2b4c;">🛎️ Nueva Reserva</h2>
+    <a routerLink="/dashboard" class="btn btn-outline-secondary">Volver al Dashboard</a>
+  </div>
+
+  <!-- Stepper (Pasos) -->
+  <div class="d-flex justify-content-center mb-5">
+    <div class="step-circle" [ngClass]="{'active': paso >= 1}">1. Huésped</div>
+    <div class="step-circle" [ngClass]="{'active': paso >= 2}">2. Habitación</div>
+    <div class="step-circle" [ngClass]="{'active': paso >= 3}">3. Pago</div>
+  </div>
+
+  <div *ngIf="mensajeError" class="alert alert-danger shadow-sm">{{ mensajeError }}</div>
+
+  <!-- PASO 1: HUÉSPED -->
+  <div *ngIf="paso === 1" class="card border-0 shadow-sm">
+    <div class="card-body p-5">
+      <h4 class="fw-bold mb-4" style="color: #1a2b4c;">Datos del Huésped</h4>
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <label class="form-label fw-semibold">DNI (Solo números)</label>
+          <input type="text" class="form-control form-control-lg" [(ngModel)]="huesped.dni" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 8)" placeholder="8 dígitos" maxlength="8">
+        </div>
+        <div class="col-md-6 mb-4">
+          <label class="form-label fw-semibold">Celular (Solo números)</label>
+          <input type="text" class="form-control form-control-lg" [(ngModel)]="huesped.celular" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 9)" placeholder="9 dígitos" maxlength="9">
+        </div>
+        <div class="col-md-6 mb-4">
+          <label class="form-label fw-semibold">Nombre</label>
+          <input type="text" class="form-control form-control-lg" [(ngModel)]="huesped.nombre" placeholder="Ej. Juan">
+        </div>
+        <div class="col-md-6 mb-4">
+          <label class="form-label fw-semibold">Apellido</label>
+          <input type="text" class="form-control form-control-lg" [(ngModel)]="huesped.apellido" placeholder="Ej. Pérez">
+        </div>
+      </div>
+      <button class="btn btn-dark btn-lg w-100 mt-3" (click)="siguientePaso()">Siguiente ➡</button>
+    </div>
+  </div>
+
+  <!-- PASO 2: HABITACIÓN Y FECHAS -->
+  <div *ngIf="paso === 2" class="card border-0 shadow-sm">
+    <div class="card-body p-5">
+      <h4 class="fw-bold mb-4" style="color: #1a2b4c;">Fechas y Habitación</h4>
+      
+      <div class="row mb-5">
+        <div class="col-md-5"><label class="form-label fw-semibold">Fecha de Entrada</label><input type="date" class="form-control form-control-lg" [(ngModel)]="reserva.fechaEntrada" (change)="buscarHabitaciones()"></div>
+        <div class="col-md-5"><label class="form-label fw-semibold">Fecha de Salida</label><input type="date" class="form-control form-control-lg" [(ngModel)]="reserva.fechaSalida" (change)="buscarHabitaciones()"></div>
+        <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary btn-lg w-100" (click)="buscarHabitaciones()">🔍 Buscar</button></div>
+      </div>
+
+      <div *ngIf="tiposDisponibles.length > 0 && !tipoSeleccionado">
+        <h5 class="mb-3 fw-bold text-muted">1. Selecciona el tipo de habitación:</h5>
+        <div class="row">
+          <div class="col-md-4 mb-4" *ngFor="let tipo of tiposDisponibles">
+            <div class="card border-0 shadow-sm h-100 p-4" style="cursor: pointer; transition: 0.2s;" (click)="seleccionarTipo(tipo.nombre)" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+              <h5 class="fw-bold" style="color: #1a2b4c;">{{ tipo.nombre }}</h5>
+              <p class="text-success fw-bold mb-1 fs-5">S/ {{ tipo.precio }} <span class="text-muted fs-6">/ noche</span></p>
+              <p class="text-muted mb-0"><b>{{ tipo.cantidad }}</b> cuartos disponibles</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="tipoSeleccionado">
+        <div class="d-flex align-items-center mb-4">
+          <button class="btn btn-sm btn-outline-secondary me-3" (click)="tipoSeleccionado = ''; habitacionSeleccionada = null;">⬅ Volver</button>
+          <h5 class="mb-0 fw-bold text-muted">2. Elige un cuarto <b>{{ tipoSeleccionado }}</b>:</h5>
+        </div>
+        <div class="row">
+          <div class="col-md-3 mb-4" *ngFor="let hab of cuartosDelTipo">
+            <div class="card border-0 shadow-sm p-4 text-center" [ngClass]="{'border-primary border-3': habitacionSeleccionada?.habitacion_id === hab.habitacion_id}" style="cursor: pointer;" (click)="seleccionarHabitacion(hab)">
+              <h3 class="mb-1 fw-bold" style="color: #1a2b4c;">🚪 {{ hab.numero }}</h3>
+              <span class="badge bg-success mt-2">Disponible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="tiposDisponibles.length === 0 && !cargando && reserva.fechaEntrada" class="alert alert-warning mt-3 shadow-sm">No hay habitaciones disponibles para esas fechas.</div>
+
+      <div class="d-flex justify-content-between mt-5 pt-3 border-top">
+        <button class="btn btn-outline-secondary btn-lg" (click)="atras()">⬅ Atrás</button>
+        <button class="btn btn-dark btn-lg" (click)="siguientePaso()" [disabled]="!habitacionSeleccionada">Siguiente ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 3: PAGO -->
+  <div *ngIf="paso === 3" class="card border-0 shadow-sm">
+    <div class="card-body p-5">
+      <h4 class="fw-bold mb-4" style="color: #1a2b4c;">Resumen y Pago</h4>
+      
+      <div class="alert alert-light border shadow-sm p-4 mb-4">
+        <p class="mb-2"><b>Huésped:</b> {{ huesped.nombre }} {{ huesped.apellido }} (DNI: {{ huesped.dni }})</p>
+        <p class="mb-2"><b>Habitación:</b> Cuarto {{ habitacionSeleccionada?.numero }} ({{ habitacionSeleccionada?.tipoNombre }})</p>
+        <p class="mb-2"><b>Fechas:</b> {{ reserva.fechaEntrada }} al {{ reserva.fechaSalida }} ({{ noches }} noches)</p>
+        <hr>
+        <h3 class="text-success mb-0 fw-bold">Total a Pagar: S/ {{ reserva.total }}</h3>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold fs-5">Método de Pago</label>
+        <select class="form-select form-select-lg" [(ngModel)]="reserva.metodoPago">
+          <option value="Efectivo">💵 Efectivo</option>
+          <option value="Transferencia">🏦 Transferencia</option>
+        </select>
+      </div>
+
+      <div class="d-flex justify-content-between mt-5 pt-3 border-top">
+        <button class="btn btn-outline-secondary btn-lg" (click)="atras()">⬅ Atrás</button>
+        <button class="btn btn-success btn-lg px-5" (click)="confirmarReserva()" [disabled]="cargando">{{ cargando ? 'Procesando...' : '✅ Confirmar Reserva' }}</button>
+      </div>
+    </div>
+  </div>
+</div>

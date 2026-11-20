@@ -1,0 +1,65 @@
+/* --- VARIABLES GLOBALES --- */
+:root {
+  --azul-marino: #1a2b4c;
+  --dorado: #b08d57;
+  --fondo-gris: #f4f6f9;
+}
+
+/* Fondo general de la app */
+body {
+  background-color: var(--fondo-gris);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* --- ESTILOS DE TARJETAS (CARDS) --- */
+.card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+/* --- ESTILOS DE TABLAS --- */
+.table {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead th {
+  background-color: var(--azul-marino) !important;
+  color: white !important;
+  font-weight: 600;
+  border: none;
+  padding: 15px;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(176, 141, 87, 0.1); /* Dorado muy suave al pasar el mouse */
+}
+
+/* --- BOTONES PERSONALIZADOS --- */
+.btn-dark {
+  background-color: var(--azul-marino) !important;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-dark:hover {
+  background-color: #2c3e50 !important;
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: var(--dorado) !important;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: #9a7b4a !important;
+  transform: translateY(-2px);
+}

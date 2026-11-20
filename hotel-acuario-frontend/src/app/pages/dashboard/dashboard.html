@@ -1,0 +1,157 @@
+<div class="dashboard-layout">
+  <!-- MENÚ LATERAL -->
+  <aside class="sidebar">
+    <div class="logo text-center mt-4 mb-5">
+      <img src="https://cdn-icons-png.flaticon.com/512/2933/2933245.png" alt="Logo" width="50">
+      <h4 class="mt-2 text-white fw-bold">ACUARIO</h4>
+      <p style="font-size: 0.7rem; color: #b08d57; letter-spacing: 2px;">HOTEL Y SUITES</p>
+    </div>
+    <nav class="menu">
+      <a routerLink="/dashboard" class="menu-item active">📊 Panel principal</a>
+      <a routerLink="/nueva-reserva" class="menu-item fw-bold" style="background-color: #b08d57; color: white; margin: 15px 0;">➕ Nueva Reserva</a>
+      <a routerLink="/huespedes" class="menu-item">👥 Huéspedes</a>
+      <a routerLink="/habitaciones" class="menu-item">🛏️ Habitaciones</a>
+      <a routerLink="/tipos-habitacion" class="menu-item">🏷️ Tipos de Habitación</a>
+      <a routerLink="/limpieza" class="menu-item">🧹 Limpieza</a>
+      <a routerLink="/caja" class="menu-item">💰 Caja y Pagos</a>
+    </nav>
+    <div class="logout-section mt-auto">
+      <button class="btn btn-outline-light w-100" (click)="cerrarSesion()">Cerrar Sesión</button>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content">
+    <header class="topbar">
+      <h4 class="mb-0 fw-bold" style="color: #1a2b4c;">Sistema de Gestión Hotelera</h4>
+      <div class="user-info">
+        <span class="badge bg-light text-dark border p-2">👤 Bienvenido, <b>{{ usuario }}</b></span>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <!-- BANNER DE BIENVENIDA -->
+      <div class="banner mb-4">
+        <div class="banner-content">
+          <h1 class="fw-bold">Una experiencia de gestión excepcional.</h1>
+          <p class="mb-0">Administra los servicios, huéspedes y habitaciones desde un solo lugar.</p>
+        </div>
+      </div>
+
+      <!-- PANEL DE PREDICCIÓN IA DETALLADO -->
+      <div class="card border-0 shadow-sm mb-5" style="border-left: 5px solid #b08d57 !important;">
+        <div class="card-header bg-white fw-bold py-3" style="border-radius: 15px 15px 0 0;">
+          🤖 Predicción de Demanda (IA)
+        </div>
+        <div class="card-body p-4">
+          <p class="text-muted mb-4">Configura el escenario y la IA te dirá si la demanda será alta o baja.</p>
+          
+          <div class="row mb-4">
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Mes (1-12)</label>
+              <input type="number" class="form-control" [(ngModel)]="datosPrediccion.mes" min="1" max="12">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Temporada</label>
+              <select class="form-select" [(ngModel)]="datosPrediccion.temporada">
+                <option value="Verano">Verano</option>
+                <option value="Otono">Otoño</option>
+                <option value="Invierno">Invierno</option>
+                <option value="Primavera">Primavera</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Precio (S/)</label>
+              <input type="number" class="form-control" [(ngModel)]="datosPrediccion.precio_noche">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Noches</label>
+              <input type="number" class="form-control" [(ngModel)]="datosPrediccion.noches" min="1">
+            </div>
+          </div>
+
+          <button class="btn btn-dark w-100 py-2" (click)="predecirDemanda()" [disabled]="cargandoPrediccion">
+            {{ cargandoPrediccion ? 'Analizando...' : '📈 Predecir Demanda' }}
+          </button>
+        </div>
+
+        <!-- RESULTADO CON RECOMENDACIONES -->
+        <div class="card-footer bg-white border-0 pb-4" *ngIf="prediccion">
+          <div class="alert mb-0" [ngClass]="prediccion.demanda_alta ? 'alert-warning border-warning' : 'alert-success border-success'">
+            <h4 class="alert-heading fw-bold mb-3">
+              <span *ngIf="prediccion.demanda_alta">🔥 DEMANDA ALTA</span>
+              <span *ngIf="!prediccion.demanda_alta">😌 DEMANDA BAJA</span>
+            </h4>
+            <hr>
+            <p class="mb-1" *ngIf="prediccion.demanda_alta">
+              <b>Recomendación del Sistema:</b> El hotel se llenará. Te sugerimos:
+            </p>
+            <ul *ngIf="prediccion.demanda_alta">
+              <li>Aumentar las tarifas (Tarifa Dinámica).</li>
+              <li>Preparar personal extra de limpieza y recepción.</li>
+              <li>No aplicar descuentos en las fechas indicadas.</li>
+            </ul>
+            <p class="mb-1" *ngIf="!prediccion.demanda_alta">
+              <b>Recomendación del Sistema:</b> Habrá baja ocupación. Te sugerimos:
+            </p>
+            <ul *ngIf="!prediccion.demanda_alta">
+              <li>Lanzar promociones y descuentos para atraer clientes.</li>
+              <li>Invertir en publicidad digital.</li>
+              <li>Aprovechar para hacer mantenimiento de habitaciones.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="mb-4 fw-bold" style="color: #1a2b4c;">Panel de control</h2>
+      <p class="text-muted mb-4">Selecciona el módulo que deseas administrar.</p>
+      
+      <div class="row g-4">
+        <!-- Tarjeta Habitaciones -->
+        <div class="col-md-6">
+          <div class="card card-module h-100" routerLink="/habitaciones" style="cursor: pointer;">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=600&auto=format&fit=crop" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body p-4">
+              <h4 class="fw-bold" style="color: #1a2b4c;">🛏️ Habitaciones</h4>
+              <p class="text-muted">Administra los cuartos del hotel.</p>
+              <span class="text-decoration-none fw-bold" style="color: #b08d57;">Acceder al módulo →</span>
+            </div>
+          </div>
+        </div>
+        <!-- Tarjeta Tipos -->
+        <div class="col-md-6">
+          <div class="card card-module h-100" routerLink="/tipos-habitacion" style="cursor: pointer;">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=600&auto=format&fit=crop" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body p-4">
+              <h4 class="fw-bold" style="color: #1a2b4c;">🏷️ Tipos de Habitación</h4>
+              <p class="text-muted">Administra las categorías de los cuartos.</p>
+              <span class="text-decoration-none fw-bold" style="color: #b08d57;">Acceder al módulo →</span>
+            </div>
+          </div>
+        </div>
+        <!-- Tarjeta Limpieza -->
+        <div class="col-md-6">
+          <div class="card card-module h-100" routerLink="/limpieza" style="cursor: pointer;">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=600&auto=format&fit=crop" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body p-4">
+              <h4 class="fw-bold" style="color: #1a2b4c;">🧹 Limpieza</h4>
+              <p class="text-muted">Gestiona los cuartos pendientes de limpieza.</p>
+              <span class="text-decoration-none fw-bold" style="color: #b08d57;">Acceder al módulo →</span>
+            </div>
+          </div>
+        </div>
+        <!-- Tarjeta Caja -->
+        <div class="col-md-6">
+          <div class="card card-module h-100" routerLink="/caja" style="cursor: pointer;">
+            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=600&auto=format&fit=crop" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body p-4">
+              <h4 class="fw-bold" style="color: #1a2b4c;">💰 Caja y Pagos</h4>
+              <p class="text-muted">Revisa los ingresos y métodos de pago.</p>
+              <span class="text-decoration-none fw-bold" style="color: #b08d57;">Acceder al módulo →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

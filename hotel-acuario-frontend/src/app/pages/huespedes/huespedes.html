@@ -1,0 +1,55 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold" style="color: #1a2b4c;">👥 Huéspedes e Historial</h2>
+    <a routerLink="/dashboard" class="btn btn-outline-secondary">Volver al Dashboard</a>
+  </div>
+
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <input type="text" class="form-control form-control-lg" placeholder="🔍 Buscar por nombre, apellido o DNI..." [(ngModel)]="busqueda">
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Huésped</th>
+            <th>DNI</th>
+            <th>Habitación</th>
+            <th>Fechas</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let res of reservasFiltradas">
+            <td>#{{ res.reserva_id }}</td>
+            <td>
+              <div class="fw-bold">{{ res.huesped?.nombre }} {{ res.huesped?.apellido }}</div>
+              <small class="text-muted">{{ res.huesped?.celular }}</small>
+            </td>
+            <td>{{ res.huesped?.dni }}</td>
+            <td>{{ res.habitacion?.numero }} ({{ res.habitacion?.tipoHabitacion?.nombre }})</td>
+            <td>
+              <small>
+                <b>In:</b> {{ res.fecha_entrada | date:'dd/MM/yyyy' }}<br>
+                <b>Out:</b> {{ res.fecha_salida | date:'dd/MM/yyyy' }}
+              </small>
+            </td>
+            <td>
+              <span class="badge" [ngClass]="{
+                'bg-primary': res.estado === 'Confirmada',
+                'bg-secondary': res.estado === 'Check-out'
+              }">{{ res.estado }}</span>
+            </td>
+          </tr>
+          <tr *ngIf="reservasFiltradas.length === 0">
+            <td colspan="6" class="text-center text-muted py-4">No se encontraron huéspedes.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

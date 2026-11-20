@@ -1,0 +1,15 @@
+.ticket {
+  border: 1px solid #dee2e6;
+  font-family: 'Courier New', Courier, monospace; /* Fuente tipo recibo */
+}
+
+/* REGLA MÁGICA PARA IMPRIMIR */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .ticket {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+  }
+}

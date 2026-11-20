@@ -1,0 +1,10 @@
+.step-circle {
+  width: 120px; text-align: center; padding: 12px; margin: 0 10px;
+  border-radius: 25px; background-color: #e9ecef; color: #6c757d; font-weight: bold;
+  transition: all 0.3s ease;
+}
+.step-circle.active { 
+  background-color: #1a2b4c; color: white; 
+  box-shadow: 0 4px 15px rgba(26, 43, 76, 0.3);
+}
+.border-primary { border-color: #b08d57 !important; }

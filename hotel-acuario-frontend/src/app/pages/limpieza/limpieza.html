@@ -1,0 +1,55 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold" style="color: #1a2b4c;">🧹 Módulo de Limpieza</h2>
+    <a routerLink="/dashboard" class="btn btn-outline-secondary">Volver al Dashboard</a>
+  </div>
+
+  <div *ngIf="mensaje" class="alert alert-success">{{ mensaje }}</div>
+
+  <div class="card shadow-sm border-0 mb-4 bg-light">
+    <div class="card-body">
+      <h5 class="fw-bold mb-1">🤖 Automatización Activa</h5>
+      <p class="text-muted mb-0">El sistema revisa cada minuto las reservas vencidas y pone los cuartos en limpieza automáticamente.</p>
+    </div>
+  </div>
+
+  <h4 class="mb-3">🔴 Pendientes de Limpieza</h4>
+  <div class="row mb-5">
+    <div class="col-md-4 mb-3" *ngFor="let l of pendientes">
+      <div class="card shadow-sm border-warning border-2 p-3 text-center">
+        <h4 class="fw-bold">🚪 Cuarto {{ l.habitacion_id }}</h4>
+        <span class="badge bg-warning text-dark mb-3">Requiere Limpieza</span>
+        <button class="btn btn-success w-100" (click)="completar(l.habitacion_id)">
+          ✅ Limpieza Completada
+        </button>
+      </div>
+    </div>
+    <div class="col-12" *ngIf="pendientes.length === 0">
+      <div class="alert alert-success text-center">
+        <h5>¡Todo limpio! No hay cuartos pendientes.</h5>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="mb-3">📜 Historial de Limpieza</h4>
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr><th>ID</th><th>Cuarto</th><th>Estado</th><th>Fecha de Alerta</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let l of historial">
+            <td>{{ l.limpieza_id }}</td>
+            <td>Cuarto {{ l.habitacion_id }}</td>
+            <td><span class="badge bg-success">Completado</span></td>
+            <td>{{ l.fecha_alerta | date:'dd/MM/yyyy HH:mm' }}</td>
+          </tr>
+          <tr *ngIf="historial.length === 0">
+            <td colspan="4" class="text-center text-muted py-3">Aún no hay historial de limpieza.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

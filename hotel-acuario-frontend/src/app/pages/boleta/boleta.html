@@ -1,0 +1,65 @@
+<div class="container mt-5" *ngIf="datos">
+  <div class="d-flex justify-content-between align-items-center mb-4 no-print">
+    <h2 class="fw-bold" style="color: #1a2b4c;">🧾 Boleta de Pago</h2>
+    <div>
+      <button class="btn btn-primary me-2" (click)="imprimir()">🖨️ Imprimir Boleta</button>
+      <a routerLink="/dashboard" class="btn btn-outline-secondary">Volver al Dashboard</a>
+    </div>
+  </div>
+
+  <!-- TICKET IMPRIMIBLE -->
+  <div class="ticket shadow-sm p-5 mx-auto" style="max-width: 600px; background: white; border-radius: 10px;">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold" style="color: #1a2b4c;">HOTEL ACUARIO & SUITES</h2>
+      <p class="text-muted mb-0">RUC: 20123456789</p>
+      <p class="text-muted">Av. Principal 123, Lima - Perú</p>
+      <hr>
+      <h4 class="fw-bold">BOLETA DE VENTA ELECTRÓNICA</h4>
+      <p class="mb-0"><b>N°:</b> B001-{{ datos.reserva_id || '00001' }}</p>
+      <p><b>Fecha:</b> {{ fechaActual | date:'dd/MM/yyyy HH:mm' }}</p>
+    </div>
+
+    <div class="mb-4">
+      <h5 class="fw-bold border-bottom pb-2">Datos del Huésped</h5>
+      <p class="mb-1"><b>Nombre:</b> {{ datos.nombre }} {{ datos.apellido }}</p>
+      <p class="mb-1"><b>DNI:</b> {{ datos.dni }}</p>
+      <p><b>Celular:</b> {{ datos.celular }}</p>
+    </div>
+
+    <div class="mb-4">
+      <h5 class="fw-bold border-bottom pb-2">Detalle de la Reserva</h5>
+      <table class="table table-sm">
+        <thead>
+          <tr>
+            <th>Descripción</th>
+            <th class="text-end">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Habitación {{ datos.habitacion }} ({{ datos.tipo }})<br>
+                <small class="text-muted">Entrada: {{ datos.fechaEntrada }} | Salida: {{ datos.fechaSalida }}</small>
+            </td>
+            <td class="text-end">S/ {{ datos.total | number:'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="text-end border-top pt-3">
+      <h4 class="fw-bold text-success">TOTAL PAGADO: S/ {{ datos.total | number:'1.2-2' }}</h4>
+      <p class="text-muted mb-0">Método de Pago: {{ datos.metodoPago }}</p>
+    </div>
+
+    <div class="text-center mt-5">
+      <p class="text-muted small">¡Gracias por su preferencia!<br>Conserve este comprobante.</p>
+    </div>
+  </div>
+</div>
+
+<div class="container mt-5" *ngIf="!datos">
+  <div class="alert alert-warning text-center">
+    <h4>No hay datos de reserva para mostrar</h4>
+    <a routerLink="/dashboard" class="btn btn-dark mt-3">Volver al Dashboard</a>
+  </div>
+</div>
