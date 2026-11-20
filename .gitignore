@@ -18,3 +18,4 @@ microservicio-ia/*.pkl
 .DS_Store
 *.log
 datos_limpios.csv
+.metadata/
