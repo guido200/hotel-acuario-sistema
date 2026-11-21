@@ -38,4 +38,29 @@ public class AuthController {
             return ResponseEntity.status(401).body(Map.of("error", "Credenciales incorrectas"));
         }
     }
+    @PostMapping("/registro")
+    public ResponseEntity<?> registrar(@RequestBody Map<String, String> payload) {
+        try {
+            String username = payload.get("username");
+            String password = payload.get("password");
+            String nombre = payload.get("nombre");
+            String apellido = payload.get("apellido");
+
+            // Verificar si el usuario ya existe
+            if (usuarioRepository.findByUsername(username).isPresent()) {
+                return ResponseEntity.badRequest().body(Map.of("error", "El usuario ya existe."));
+            }
+
+            Usuario nuevoUsuario = new Usuario();
+            nuevoUsuario.setNombre(nombre);
+            nuevoUsuario.setApellido(apellido);
+            nuevoUsuario.setUsername(username);
+            nuevoUsuario.setPassword(password); // En producción se encripta con BCrypt
+            usuarioRepository.save(nuevoUsuario);
+
+            return ResponseEntity.ok(Map.of("mensaje", "Usuario registrado exitosamente"));
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body(Map.of("error", "Error al registrar: " + e.getMessage()));
+        }
+    }
 }
