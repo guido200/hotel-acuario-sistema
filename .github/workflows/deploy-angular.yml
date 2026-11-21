@@ -34,7 +34,7 @@ jobs:
       - name: Subir artefacto estatico
         uses: actions/upload-pages-artifact@v4
         with:
-          path: path: hotel-acuario-frontend/dist/hotel-acuario-frontend/*
+          path: hotel-acuario-frontend/dist/hotel-acuario-frontend/*
       - name: Publicar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
