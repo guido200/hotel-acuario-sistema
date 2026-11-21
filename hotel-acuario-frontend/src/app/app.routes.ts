@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './pages/login/login';
+import { RegistroComponent } from './pages/registro/registro';
 import { DashboardComponent } from './pages/dashboard/dashboard';
 import { HabitacionesComponent } from './pages/habitaciones/habitaciones';
 import { TiposHabitacionComponent } from './pages/tipos-habitacion/tipos-habitacion';
@@ -11,6 +12,7 @@ import { HuespedesComponent } from './pages/huespedes/huespedes';
 
 export const routes: Routes = [
   { path: '', component: LoginComponent },
+  { path: 'registro', component: RegistroComponent },
   { path: 'dashboard', component: DashboardComponent },
   { path: 'habitaciones', component: HabitacionesComponent },
   { path: 'tipos-habitacion', component: TiposHabitacionComponent },

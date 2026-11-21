@@ -5,22 +5,41 @@
       <h2>HOTEL ACUARIO</h2>
       <p style="letter-spacing: 2px; font-size: 0.8rem; font-weight: bold; color: #ffffff;">ACUARIO & SUITES</p>
     </div>
+    
     <h3 class="fw-bold mb-1" style="color: #ffffff;">Iniciar sesión</h3>
     <p class="text-white-50 mb-4">Accede al sistema de gestión hotelera.</p>
+
     <form (ngSubmit)="onLogin()">
       <div class="mb-3">
         <label class="form-label fw-semibold text-white">Usuario</label>
         <input type="text" class="form-control form-control-lg" name="username" [(ngModel)]="username" placeholder="Ingresa tu usuario" required>
       </div>
+      
       <div class="mb-4">
         <label class="form-label fw-semibold text-white">Contraseña</label>
         <input type="password" class="form-control form-control-lg" name="password" [(ngModel)]="password" placeholder="Ingresa tu contraseña" required>
       </div>
+      
       <button type="submit" class="btn btn-dark btn-lg w-100" [disabled]="cargando">
-        {{ cargando ? 'Ingresando...' : 'Iniciar sesión' }} <span *ngIf="!cargando">➡</span>
+        {{ cargando ? 'Ingresando...' : 'Iniciar sesión' }} 
+        <span *ngIf="!cargando">➡</span>
       </button>
     </form>
-    <div *ngIf="errorMensaje" class="alert alert-danger mt-3 text-center">{{ errorMensaje }}</div>
-    <div class="text-center mt-4"><small style="color: #e0e0e0;">Sistema exclusivo para personal autorizado</small></div>
+    
+    <div *ngIf="errorMensaje" class="alert alert-danger mt-3 text-center">
+      {{ errorMensaje }}
+    </div>
+
+    <div class="text-center mt-4">
+      <small style="color: #e0e0e0;">Sistema exclusivo para personal autorizado</small>
+    </div>
+
+    <!-- NUEVO ENLACE DE REGISTRO -->
+    <div class="text-center mt-3">
+      <a routerLink="/registro" style="color: #b08d57; text-decoration: underline; font-size: 0.9rem;">
+        ¿No tienes cuenta? Regístrate aquí
+      </a>
+    </div>
+
   </div>
 </div>
