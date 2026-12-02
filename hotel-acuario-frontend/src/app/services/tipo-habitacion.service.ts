@@ -6,7 +6,9 @@ import { TipoHabitacion } from '../models/tipo-habitacion.model';
 
 @Injectable({ providedIn: 'root' })
 export class TipoHabitacionService {
-  private apiUrl = `${environment.apiUrl}/tipos-habitacion`;
+  // CORREGIDO: Añadido /api
+  private apiUrl = `${environment.apiUrl}/api/tipos-habitacion`;
+
   constructor(private http: HttpClient) { }
 
   private getHeaders(): HttpHeaders {
@@ -26,9 +28,6 @@ export class TipoHabitacionService {
     return this.http.put(`${this.apiUrl}/${id}`, tipo, { headers: this.getHeaders() });
   }
 
-  // ──────────────────────────────────────────────
-  //  DELETE - Eliminar tipo de habitación
-  // ──────────────────────────────────────────────
   eliminar(id: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/${id}`, { headers: this.getHeaders() });
   }

@@ -19,7 +19,7 @@ export class LimpiezaComponent implements OnInit {
 
   constructor(
     private http: HttpClient,
-    private cdr: ChangeDetectorRef // <-- Inyectamos el detector
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit() { this.cargarDatos(); }
@@ -31,26 +31,27 @@ export class LimpiezaComponent implements OnInit {
   cargarDatos() {
     this.cargando = true;
     
-    // Traemos los pendientes
-    this.http.get<any[]>(`${environment.apiUrl}/limpieza/pendientes`, { headers: this.getHeaders() }).subscribe({
+    // CORREGIDO: Añadido /api
+    this.http.get<any[]>(`${environment.apiUrl}/api/limpieza/pendientes`, { headers: this.getHeaders() }).subscribe({
       next: (data) => { 
         this.pendientes = data; 
         this.cargando = false; 
-        this.cdr.detectChanges(); // <-- Forzamos la actualización de la vista
+        this.cdr.detectChanges();
       }
     });
 
-    // Traemos el historial
-    this.http.get<any[]>(`${environment.apiUrl}/limpieza/historial`, { headers: this.getHeaders() }).subscribe({
+    // CORREGIDO: Añadido /api
+    this.http.get<any[]>(`${environment.apiUrl}/api/limpieza/historial`, { headers: this.getHeaders() }).subscribe({
       next: (data) => { 
         this.historial = data; 
-        this.cdr.detectChanges(); // <-- Forzamos la actualización de la vista
+        this.cdr.detectChanges();
       }
     });
   }
 
   completar(id: number) {
-    this.http.put(`${environment.apiUrl}/limpieza/completar/${id}`, {}, { headers: this.getHeaders() }).subscribe({
+    // CORREGIDO: Añadido /api
+    this.http.put(`${environment.apiUrl}/api/limpieza/completar/${id}`, {}, { headers: this.getHeaders() }).subscribe({
       next: () => {
         this.mensaje = 'Limpieza completada. Cuarto disponible.';
         this.cargarDatos(); 

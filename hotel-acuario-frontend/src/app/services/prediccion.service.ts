@@ -5,7 +5,9 @@ import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class PrediccionService {
-  private apiUrl = `${environment.apiUrl}/prediccion`;
+  // CORREGIDO: Añadido /api
+  private apiUrl = `${environment.apiUrl}/api/prediccion`;
+
   constructor(private http: HttpClient) { }
 
   private getHeaders(): HttpHeaders {

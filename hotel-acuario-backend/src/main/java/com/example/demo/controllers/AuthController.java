@@ -11,7 +11,7 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "*")
+// @CrossOrigin(origins = "*") // <-- ELIMINADO: CORS se maneja en SecurityConfig
 public class AuthController {
 
     @Autowired
@@ -38,6 +38,7 @@ public class AuthController {
             return ResponseEntity.status(401).body(Map.of("error", "Credenciales incorrectas"));
         }
     }
+
     @PostMapping("/registro")
     public ResponseEntity<?> registrar(@RequestBody Map<String, String> payload) {
         try {

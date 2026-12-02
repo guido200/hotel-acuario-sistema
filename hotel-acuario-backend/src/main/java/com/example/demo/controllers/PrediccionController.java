@@ -16,8 +16,7 @@ public class PrediccionController {
     public ResponseEntity<?> predecirDemanda(@RequestBody Map<String, Object> datos) {
         try {
             RestTemplate restTemplate = new RestTemplate();
-            
-            // Enviamos los datos tal cual nos llegan del frontend a Python
+           
             ResponseEntity<Map> response = restTemplate.postForEntity(URL_PYTHON, datos, Map.class);
             
             return ResponseEntity.ok(response.getBody());

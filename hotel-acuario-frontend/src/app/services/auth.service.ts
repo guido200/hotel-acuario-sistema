@@ -10,7 +10,8 @@ export class AuthService {
   constructor(private http: HttpClient) { }
 
   login(credentials: LoginRequest): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, credentials).pipe(
+    // AÑADIDO '/api' antes de '/auth/login'
+    return this.http.post<LoginResponse>(`${this.apiUrl}/api/auth/login`, credentials).pipe(
       tap(res => {
         localStorage.setItem('token', res.token);
         localStorage.setItem('usuario', res.usuario);

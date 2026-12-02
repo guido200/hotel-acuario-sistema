@@ -5,7 +5,9 @@ import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class PagoService {
-  private apiUrl = `${environment.apiUrl}/pagos`;
+  // CORREGIDO: Añadido /api
+  private apiUrl = `${environment.apiUrl}/api/pagos`;
+
   constructor(private http: HttpClient) { }
 
   private getHeaders(): HttpHeaders {

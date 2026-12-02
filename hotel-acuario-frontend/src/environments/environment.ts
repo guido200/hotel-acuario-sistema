@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://hotel-acuario-sistema.onrender.com/api'
+  apiUrl: 'http://localhost:8080'
 };
